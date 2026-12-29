@@ -1,0 +1,25 @@
+{
+  "title": "Covering, Separation, and Membership at All Integer Levels Over a Group Basis",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "publication_date": "2026-12-29",
+  "version": "1.0.0",
+  "creators": [
+    {
+      "name": "Peng, Qian",
+      "orcid": "0009-0009-2486-2485"
+    },
+    {
+      "name": "Wu, Peiwei",
+      "orcid": "0009-0008-3096-1669"
+    }
+  ],
+  "description": "Given a quotient-closed Boolean algebra of group languages on a finite alphabet, an integer n ≥ 1 and finite automata for a language and its obstacles, a uniform algorithm decides covering, hence separation and membership, at the nth iterate of Boolean polynomial closure. The only required procedure decides whether the image of a regular language contains the identity under every morphism into a finite group whose fibers belong to the basis. No group-size or grade bound is required. The algorithm associates a regular trace language to each family of comparison trees that must share a root. The neutral-element test on these languages suffices even when the comparisons depend cyclically on one another. Applications include all finite groups, finite p-groups and finite abelian groups. For all finite solvable groups, uniform covering is equivalent to uniform membership, membership at level one and deciding whether finitely many partial injections extend on a common finite superset to permutations generating a solvable group. We leave this extension problem open and give no elementary complexity bound. The accompanying verify.py checks finite examples of the group algorithms, trace certificates, transfers and comparison tests.",
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/zxcipo753/uniform-decidability-all-integer-levels-group-basis-hierarchies",
+      "scheme": "url",
+      "relation": "isSupplementTo"
+    }
+  ]
+}
