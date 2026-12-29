@@ -692,6 +692,18 @@ class Checker:
 
     def __init__(self, morphism, basis, level, cert):
         self.mu, self.basis, self.n = morphism, basis, level
+        # Tags and neutral obligations are checked in separate passes.
+        # Reject one-shot collections before either pass can consume them.
+        require(type(cert) is Certificate, "expected a certificate")
+        require(type(cert.states) is tuple, "states must be a tuple")
+        require(type(cert.rows) is tuple, "rows must be a tuple")
+        for row in cert.rows:
+            require(type(row) is Row, "expected a row")
+            require(type(row.rules) is tuple, "rules must be a tuple")
+        # A permission can refer forward to a state whose sort we need now.
+        for s in cert.states:
+            require(type(s) is Node and type(s.grades) is tuple and type(s.allow) is tuple,
+                    "expected a state with tuple permissions and grades")
         self.states, self.rows = list(cert.states), cert.rows
         self.query = cert.query
         require(basis.size == len(self.mu.letters) and level > 0, "bad hierarchy")
@@ -704,12 +716,14 @@ class Checker:
         self.stats = {"simulations": 0, "transfers": 0, "joins": 0}
 
     def _language(self, states, j):
-        require(isinstance(states, frozenset), "expected a finite state set")
+        require(type(states) is frozenset, "expected a finite state set")
         for q in states:
             require(type(q) is int and 0 <= q < len(self.states)
                     and self.states[q].sort == j, "bad state sort")
 
     def _node(self, a, root):
+        require(type(a) is Node and type(a.allow) is tuple and type(a.grades) is tuple,
+                "expected a node with tuple permissions and grades")
         require(len(a.allow) == self.n and 0 <= a.sort <= self.n
                 and (a.sort == 0) == root, "malformed node")
         require(type(a.label) is int and 0 <= a.label < len(self.mu.mul),
@@ -846,7 +860,8 @@ class Checker:
         row = self.rows[pos]
         a = row.node
         for rule in row.rules:
-            require(isinstance(rule, tuple) and len(rule) >= 2, "malformed justification")
+            require(type(rule) is tuple and len(rule) >= 2 and type(rule[0]) is str,
+                    "malformed justification")
             op, k = rule[:2]
             if op == "atom":
                 require(len(rule) == 2 and type(k) is int and -1 <= k < self.basis.size,
@@ -1929,6 +1944,76 @@ class TraceTests(unittest.TestCase):
         _, mu, labels, cert = parity_example(1)
         with self.assertRaisesRegex(Invalid, "middle lacks neutral"):
             check(mu, Basis(1, "mod"), 1, cert, labels)
+
+    def test_one_shot_proposal(self):
+        odd, mu, labels, cert = parity_example(1)
+        basis = Basis(1, "mod")
+        expected = member(basis, 1, odd)
+        self.assertTrue(expected)  # odd length is itself a MOD language
+
+        def bad_rules():
+            rows = list(cert.rows)
+            query = rows[cert.query]
+            rows[cert.query] = replace(query, rules=iter(query.rules))
+            return replace(cert, rows=tuple(rows))
+
+        for field, proposal in (
+            ("rules", bad_rules),
+            ("rows", lambda: replace(cert, rows=iter(cert.rows))),
+            ("states", lambda: replace(cert, states=iter(cert.states))),
+        ):
+            with self.subTest(field=field):
+                with self.assertRaisesRegex(Invalid, "^" + field + " must be a tuple$"):
+                    check(mu, basis, 1, proposal(), labels)
+                # Use a fresh iterator so the direct check cannot mask a bypass.
+                self.assertEqual(member(basis, 1, odd, proposal()), expected)
+
+        # State zero may point to a later state before that state is validated.
+        states = list(cert.states)
+        states[0] = replace(states[0], allow=(frozenset({1}),))
+        states[1] = replace(states[1], grades=iter(states[1].grades))
+        with self.assertRaisesRegex(Invalid, "tuple permissions and grades"):
+            check(mu, basis, 1, replace(cert, states=tuple(states)), labels)
+
+    def test_insertion_requires_neutral_old_row(self):
+        empty, start = frozenset(), frozenset({0})
+        dfa = DFA(((1, 0), (0, 0)), 0, frozenset({1}))
+        mu, _ = recognize([dfa])
+        a, b = mu.letters
+        ab = mu.mul[a][b]
+        rows = (
+            Row(Node(0, (0,), (start,)), (("atom", -1),)),
+            Row(Node(a, (0,), (empty,)), (("atom", 0),)),
+            Row(Node(b, (0,), (empty,)), (("atom", 1),)),
+            Row(Node(ab, (0,), (empty,)), ()),
+            Row(Node(ab, (1,), (empty,)), (("ins", 3, 1, empty),)),
+        )
+        # Every declared insertion is checked, even outside the query row.
+        cert = Certificate((Node(0, (), (start,)),), rows, 0)
+        with self.assertRaisesRegex(Invalid, "^old row lacks group identity$"):
+            check(mu, Basis(2, "finite", cyclic(2, 1, 0)), 1, cert, [0])
+
+    def test_insertion_requires_old_branch_splitting(self):
+        _, mu, labels, cert = parity_example(1, broad_atom=True)
+        rows = list(cert.rows)
+        rows[2] = Row(replace(rows[2].node, allow=rows[1].node.allow), ())
+        with self.assertRaisesRegex(Invalid, "^cannot split old branches$"):
+            check(mu, Basis(1, "p", 3), 1, replace(cert, rows=tuple(rows)), labels)
+
+    def test_insertion_requires_sandwich(self):
+        _, mu, labels, cert = parity_example(1)
+        rows = list(cert.rows)
+        # An empty center would pass the neutral inclusion vacuously.
+        rows[cert.query] = replace(rows[cert.query], rules=(("ins", 2, 1, frozenset()),))
+        with self.assertRaisesRegex(Invalid, "^bad sandwich$"):
+            check(mu, Basis(1, "mod"), 1, replace(cert, rows=tuple(rows)), labels)
+
+    def test_insertion_requires_idempotent_label(self):
+        _, mu, labels, cert = parity_example(1, broad_atom=True)
+        old = cert.rows[3].node
+        extra = Row(replace(old, grades=(1,)), (("ins", 3, 1, old.at(1)),))
+        with self.assertRaisesRegex(Invalid, "^bad insertion data$"):
+            check(mu, Basis(1, "p", 3), 1, replace(cert, rows=cert.rows+(extra,)), labels)
 
     def test_permuting_rows_preserves_justification(self):
         _, mu, pair, cert = parity_example(4)

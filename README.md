@@ -7,15 +7,17 @@ Correspondence to [Qian Peng](mailto:qianpeng@student.unimelb.edu.au)
 
 Given a quotient-closed Boolean algebra $\mathcal G$ of group languages, put
 $B_0=\mathcal G$ and $B_n=\operatorname{Bool}(\operatorname{Pol}(B_{n-1}))$.
-Theorem A gives a single algorithm taking the integer $n\ge 1$ and finite
+Theorem A gives a single algorithm taking a positive integer $n$ and finite
 automata for $K,L_1,\ldots,L_d$. It asks whether a finite family of
 $B_n$ languages covers $K$ with each member disjoint from at least one
 $L_i$. A single obstacle gives separation. Taking the complement of $K$
 as that obstacle gives membership.
 
-The required procedure decides, for a regular language $V$, whether
+The required procedure decides, for any auxiliary regular language $V$, whether
 $1\in\eta(V)$ for every morphism into a finite group whose fibers
-belong to $\mathcal G$. The algorithm needs no group-size or grade bound.
+belong to $\mathcal G$. The search constructs its own trace automata,
+so a list of kernel labels for the input recognizer alone does not
+supply this procedure. The algorithm needs no group-size or grade bound.
 Applications include all finite groups, finite $p$-groups, finite abelian
 groups, modular length tests and explicitly presented finite group bases.
 
@@ -25,8 +27,13 @@ extension problem for partial injections are equivalent. The theorem
 also identifies equivalent subgroup closure, density and neutral-element
 problems. The unrestricted extension problem remains open here.
 
-The trivial-basis specialization is the Straubing–Thérien part of the
-[companion paper on dot-depth and Straubing–Thérien](https://doi.org/10.5281/zenodo.25757506).
+Our [companion paper on dot-depth and Straubing–Thérien](https://doi.org/10.5281/zenodo.25756217)
+treats both hierarchies starting at level zero. Section 1 shows how a
+finite transducer reduces covering for any supplied joint finite group
+coordinate to Straubing–Thérien covering at the same level. Theorem A
+also handles bases with no bound on the coordinates needed for a cover.
+The usual dot-depth basis distinguishes the empty word and lies outside
+the group hypothesis on a nonempty alphabet.
 
 ## Reproduce the checks
 
@@ -39,13 +46,15 @@ shasum -a 256 -c SHA256SUMS.txt
 OMP_NUM_THREADS=1 python3 -Bu -W error verify.py
 ```
 
-The expected result is five matching checksums and 22 passing tests.
+The expected result is five matching checksums and 27 passing tests.
 The tests compare the full-group kernel with weak conjugation on 51
 transition systems and exercise 528 two-vertex signed graph and binary
 group assignments. They also check explicit trace certificates through
 level six, transfer and join conditions, small certificate enumeration,
 finite grid identities, recursive signatures and finite prefixes of the
-fixed-basis construction.
+fixed-basis construction. The proposal tests cover one-shot iterators
+and four independent insertion requirements — old-row neutrality,
+branch splitting, the sandwich inclusion and label idempotence.
 
 Section 13 explains the scope of these checks. The proofs of compactness,
 well-quasi-ordering, enlargement and termination are in the paper.
@@ -66,9 +75,15 @@ assert not member(Basis(1, "p", 3), 5, odd, proof)
 assert member(Basis(1, "mod"), 5, odd)
 ```
 
-A proposed certificate is checked by the same rules used in exhaustive
-enumeration. The public entry points are `coverable(basis, n, language, against)`
-and `member(basis, n, language)`. Use a one-element list for `against`
+A proposed certificate uses immutable data. Supply tuples for states,
+rows, rule collections, individual rules, grades and permission lists.
+Each set of permitted states must be a `frozenset`. The checker reads
+rules twice, first for traces and then for neutral obligations. Direct
+`check` raises `Invalid` on a one-shot collection. The public search
+discards a rejected proposal and continues normally.
+
+The public entry points are `coverable(basis, n, language, against, proposal=None)`
+and `member(basis, n, language, proposal=None)`. Use a one-element list for `against`
 to decide separation. A `DFA` takes a tuple of transition rows, a start
 state and a frozen set of final states. States and input columns are
 numbered from zero.

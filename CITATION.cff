@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "Please cite the preprint listed under preferred-citation when using this software."
 type: software
 title: "Covering, Separation, and Membership at All Integer Levels Over a Group Basis"
-version: "1.0.0"
+version: "1.0.1"
 date-released: "2026-12-29"
 repository-code: "https://github.com/zxcipo753/uniform-decidability-all-integer-levels-group-basis-hierarchies"
 authors:
