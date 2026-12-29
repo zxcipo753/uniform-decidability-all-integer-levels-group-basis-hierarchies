@@ -3,7 +3,7 @@
   "upload_type": "publication",
   "publication_type": "preprint",
   "publication_date": "2026-12-29",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "license": "cc-by-4.0",
   "creators": [
     {
@@ -15,12 +15,25 @@
       "orcid": "0009-0008-3096-1669"
     }
   ],
-  "description": "Given a quotient-closed Boolean algebra of group languages on a finite alphabet, an integer n ≥ 1 and finite automata for a language and its obstacles, a uniform algorithm decides covering, hence separation and membership, at the nth iterate of Boolean polynomial closure. The only required procedure decides whether the image of a regular language contains the identity under every morphism into a finite group whose fibers belong to the basis. No group-size or grade bound is required. The algorithm associates a regular trace language to each family of comparison trees that must share a root. The neutral-element test on these languages suffices even when the comparisons depend cyclically on one another. Applications include all finite groups, finite p-groups and finite abelian groups. For all finite solvable groups, uniform covering is equivalent to uniform membership, membership at level one and deciding whether finitely many partial injections extend on a common finite superset to permutations generating a solvable group. We leave this extension problem open and give no elementary complexity bound. The accompanying verify.py checks finite examples of the group algorithms, trace certificates, transfers and comparison tests.",
+  "description": "For a quotient-closed Boolean algebra of group languages, a single algorithm decides covering, separation and membership at every positive integer level of iterated Boolean polynomial closure. It uses a test for whether the image of a regular language contains the identity under every finite group morphism whose fibers belong to the basis. Regular trace languages encode the requirement that several comparison trees share one root. The search requires no bound on group orders or grades. Applications include explicit finite group bases, modular length tests, all finite groups, finite p-groups uniformly in the prime, and finite abelian groups. For finite solvable groups the seven problems, including the extension of partial injections, are equivalent under effective reductions. Their unrestricted decidability remains open here. The Lean 4 companion proves the 22 numbered results, including termination relative to the neutral test and the eight reductions. The finite examples and Python tests are separate. No elementary running-time bound is claimed.",
   "related_identifiers": [
     {
       "identifier": "https://github.com/zxcipo753/uniform-decidability-all-integer-levels-group-basis-hierarchies",
       "scheme": "url",
-      "relation": "isSupplementTo"
+      "relation": "isSupplementedBy",
+      "resource_type": "software"
+    },
+    {
+      "identifier": "10.5281/zenodo.25760405",
+      "scheme": "doi",
+      "relation": "isVersionOf"
+    }
+  ],
+  "contributors": [
+    {
+      "name": "Peng, Qian",
+      "orcid": "0009-0009-2486-2485",
+      "type": "ContactPerson"
     }
   ]
 }

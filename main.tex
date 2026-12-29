@@ -2110,8 +2110,23 @@ positions. The compactness, well-quasi-order, enlargement and termination
 arguments are mathematical proofs. The finite checks neither certify
 these arguments nor decide the unrestricted solvable kernel.
 
+\section*{Formalization}
+\pdfbookmark[1]{Formalization}{formal}
+Lean~4 proofs cover all 22 numbered results. Theorem~\ref{thm:main}
+gives a terminating, correct algorithm at every positive integer level
+given a neutral test correct on all deterministic finite automata over
+the alphabet. The proofs supply the tests in Corollary~\ref{cor:bases}.
+Theorem~\ref{thm:sol} gives eight reductions and leaves unrestricted
+solvable decidability open. No elementary time bound is claimed.
+
+For Propositions~\ref{prop:nonuniform} and~\ref{prop:fixed}, the formal
+proofs use program codes and pairwise coprime moduli in place of the
+prime constructions. Examples~\ref{ex:neutral} and~\ref{ex:a5}, the Python
+code and the experiments in Section~\ref{sec:tests} are outside their scope.
+
 \section*{Author contributions and use of AI}
-Qian Peng and Peiwei Wu conceived the research program, shaped the framework and proof strategy, and take responsibility for the content of the paper. AI assistants (Antigravity and Codex) contributed to proof exploration, verification scripting, and manuscript drafting.
+\pdfbookmark[1]{Author contributions and use of AI}{contributions}
+Qian Peng and Peiwei Wu conceived the research program, shaped the mathematical framework and proof strategy, reviewed and revised the manuscript and the Lean 4 formalization scope, and take responsibility for the content of the paper. AI assistants (Antigravity and Codex) contributed to proof exploration, Lean 4 formalization, verification scripting, and manuscript drafting.
 
 \begin{thebibliography}{99}
 \pdfbookmark[1]{References}{references}

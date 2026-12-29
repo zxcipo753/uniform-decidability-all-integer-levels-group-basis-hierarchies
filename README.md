@@ -1,9 +1,9 @@
 # Covering, Separation, and Membership at All Integer Levels Over a Group Basis
 
-Qian Peng and Peiwei Wu · December 29, 2026  
+Qian Peng and Peiwei Wu · December 29, 2026 · v1.0.2  
 Correspondence to [Qian Peng](mailto:qianpeng@student.unimelb.edu.au)
 
-[Read the paper](main.pdf) · [LaTeX source](main.tex) · [Python implementation](verify.py) · [Citation](CITATION.cff)
+[Concept DOI 10.5281/zenodo.25760405](https://doi.org/10.5281/zenodo.25760405) · [Read the paper](main.pdf) · [LaTeX source](main.tex) · [Python implementation](verify.py) · [Citation](CITATION.cff)
 
 Given a quotient-closed Boolean algebra $\mathcal G$ of group languages, put
 $B_0=\mathcal G$ and $B_n=\operatorname{Bool}(\operatorname{Pol}(B_{n-1}))$.
@@ -34,6 +34,33 @@ coordinate to Straubing–Thérien covering at the same level. Theorem A
 also handles bases with no bound on the coordinates needed for a cover.
 The usual dot-depth basis distinguishes the empty word and lies outside
 the group hypothesis on a nonempty alphabet.
+
+## Lean 4 verification
+
+The companion proves all 22 numbered results. Theorem A assumes a correct
+neutral test on every DFA over the alphabet. Its two searches terminate
+without a supplied bound. Corollary 10.2 provides the tests for the five
+families, including finite abelian groups. Theorem B proves eight reductions
+among seven problems. It leaves unrestricted solvable decidability open.
+The two undecidability proofs use program codes and pairwise coprime cyclic
+moduli. Examples 1.1 and 11.2 and the implementation and experiments in
+Section 13 are separate from the Lean proofs.
+
+Place `GroupBasis-lean4-e2e-v102.tar.gz` beside `main.tex` and the other
+release files. In a fresh directory, check the archived evidence with
+Python 3 and its standard `lzma` module.
+
+```sh
+mkdir lean-bundle
+tar -xzf GroupBasis-lean4-e2e-v102.tar.gz -C lean-bundle
+(cd lean-bundle && python3 -I -B -W error check_scope.py ../main.tex)
+```
+
+The checker verifies the files, the two recorded runs, the statement
+crosswalk and the compressed and expanded export. It accepts this release
+and the original v1.0.1 manuscript. The bundle README explains how to
+inspect the declarations and reproduce the kernel checks. Checking the
+archived files alone does not rerun a proof kernel.
 
 ## Reproduce the checks
 
@@ -104,6 +131,10 @@ a dedicated all-abelian routine or an unrestricted solvable-group procedure.
 
 ## Build the manuscript
 
-With Tectonic installed, run `tectonic main.tex`. The bibliography is
-included in the source. A fresh build can change the PDF checksum
-because the PDF records its creation time.
+With the required packages cached, run
+`tectonic --only-cached -Z deterministic-mode main.tex`. The source
+includes the bibliography.
+
+## Author contributions and use of AI
+
+Qian Peng and Peiwei Wu conceived the research program, shaped the mathematical framework and proof strategy, reviewed and revised the manuscript and the Lean 4 formalization scope, and take responsibility for the content of the paper. AI assistants (Antigravity and Codex) contributed to proof exploration, Lean 4 formalization, verification scripting, and manuscript drafting.
