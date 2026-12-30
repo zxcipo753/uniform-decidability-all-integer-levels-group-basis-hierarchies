@@ -402,6 +402,100 @@ def mod_kernel(nfa):
     return accept[0] or any(accept[t] and t % period == 0 for t in range(first, len(seen)))
 
 
+def in_lattice(rows, target):
+    """Membership in the integer row span by unimodular Euclidean steps."""
+    def subtract(x, k, y):
+        return tuple(u - k*v for u, v in zip(x, y))
+
+    rows = list(rows)
+    for j in range(len(target)):
+        pivot = None
+        rest = []
+        for row in rows:
+            if row[j] == 0:
+                rest.append(row)
+            elif pivot is None:
+                pivot = row
+            else:
+                # Replace the pair by a gcd pivot and a row vanishing here.
+                while row[j]:
+                    pivot, row = row, subtract(pivot, pivot[j] // row[j], row)
+                rest.append(row)
+        if pivot is None:
+            if target[j]:
+                return False
+        else:
+            q, remainder = divmod(target[j], pivot[j])
+            if remainder:
+                return False
+            target = subtract(target, q, pivot)
+        rows = rest
+    return True
+
+
+def abelian_kernel(nfa, size):
+    """Section 10: enumerate component itineraries and their lattice cosets."""
+    nfa = nfa.trim()
+    if not nfa.nonempty():
+        return False
+    zero = (0,) * size
+
+    def plus(x, y, sign=1):
+        return tuple(u + sign*v for u, v in zip(x, y))
+
+    out, inc, edges = defaultdict(set), defaultdict(set), defaultdict(list)
+    for x, a, y in nfa.edges:
+        require(0 <= a <= size, "expected a positive automaton")
+        out[x].add(y)
+        inc[y].add(x)
+        edges[x].append((tuple(int(a == i+1) for i in range(size)), y))
+
+    # In each component choose one path from its anchor to every vertex.
+    # An internal edge x -> y contributes path[x] + edge - path[y].
+    path, anchor, loops, exits = {}, {}, defaultdict(set), defaultdict(list)
+    for base in range(nfa.size):
+        if base in anchor:
+            continue
+        part = reach(out, [base]) & reach(inc, [base])
+        path[base] = zero
+        queue = [base]
+        for x in queue:
+            anchor[x] = base
+            for increment, y in edges[x]:
+                step = plus(path[x], increment)
+                if y not in part:
+                    exits[base].append((step, y))
+                elif y not in path:
+                    path[y] = step
+                    queue.append(y)
+                else:
+                    loops[base].add(plus(step, path[y], -1))
+    # A path from entry to exit has offset path[exit] - path[entry].
+    # Keep mutually exclusive itineraries separate, even at a common exit.
+    stack = [(nfa.start, zero, frozenset())]
+    while stack:
+        entry, offset, rows = stack.pop()
+        base = anchor[entry]
+        shift = plus(offset, path[entry], -1)
+        rows = rows.union(loops[base])
+        if base == anchor[nfa.finish]:
+            if in_lattice(rows, plus(shift, path[nfa.finish])):
+                return True
+        else:
+            for step, dest in exits[base]:
+                stack.append((dest, plus(shift, step), rows))
+    return False
+
+
+def abelian_table(size, modulus):
+    """Right addition of each unit vector in (Z/modulus)^size, zero first."""
+    require(modulus > 0, "invalid modulus")
+    strides = tuple(modulus**j for j in range(size))
+    return tuple(tuple(x + s if x//s % modulus + 1 < modulus
+                       else x - (modulus-1)*s for s in strides)
+                 for x in range(modulus**size))
+
+
 def rank_mod_p(rows, cols, p):
     pivots = {}
     for row in rows:
@@ -626,7 +720,7 @@ def action_table(perms, degree):
 
 
 class Basis:
-    """An explicit permutation action, MOD, all groups or all p-groups.
+    """An explicit action, MOD, all abelian groups, all groups or all p-groups.
 
     User-supplied effective bases can provide the same kernel and coordinates
     methods. Each coordinate uses a transition table with identity state 0.
@@ -644,18 +738,23 @@ class Basis:
             require(type(arg) is int and arg >= 2 and
                     all(arg % j for j in range(2, 1 + isqrt(arg))), "expected a prime")
         else:
-            require(kind in ("mod", "all"), "unsupported group basis")
+            require(kind in ("mod", "all", "abelian"), "unsupported group basis")
 
     def kernel(self, nfa):
         if self.kind == "finite":
             return finite_kernel(nfa, self.arg)
         if self.kind == "mod":
             return mod_kernel(nfa)
+        if self.kind == "abelian":
+            return abelian_kernel(nfa, self.size)
         return group_kernel(nfa, self.arg if self.kind == "p" else None)
 
     def coordinates(self):
         if self.kind == "finite":
             yield from repeat(self.arg)
+        elif self.kind == "abelian":
+            for d in count(1):
+                yield abelian_table(self.size, d)
         elif self.kind == "mod":
             for r in count(1):
                 yield cyclic(r, *([1]*self.size))
@@ -1774,6 +1873,45 @@ class GroupTests(unittest.TestCase):
         self.assertTrue(member(KernelBasis(1, mod_kernel), 3, odd))
         self.assertFalse(member(KernelBasis(1, Basis(1, "p", 3).kernel), 3, odd, cert))
 
+    def test_abelian_lattice_and_components(self):
+        self.assertFalse(in_lattice([(2, 0), (1, 2)], (0, 2)))
+        self.assertTrue(in_lattice([(2, 0), (1, 2)], (0, -4)))
+        self.assertFalse(in_lattice([(2, 4), (-3, -6)], (1, 3)))
+        self.assertTrue(in_lattice([(2, 4), (-3, -6)], (1, 2)))
+        ab = Basis(2, "abelian")
+        # Disjoint alternatives a^(1+2i) and b^(1+3j). Each of the
+        # moduli 2 and 3 accepts some alternative, but 6 excludes both.
+        alt = NFA(7, 0, 6, ((0, 1, 1), (1, 1, 2), (2, 1, 1), (1, 0, 6),
+                            (0, 2, 3), (3, 2, 4), (4, 2, 5), (5, 2, 3), (3, 0, 6)))
+        for d in (2, 3, 6):
+            self.assertEqual(finite_kernel(alt, abelian_table(2, d)), d != 6)
+        self.assertFalse(ab.kernel(alt))
+        # Signed cancellation is unavailable across these letters, but
+        # their counts are in the loop lattice: (ab)*ba.
+        aba = NFA(4, 0, 3, ((0, 1, 1), (1, 2, 0), (0, 2, 2), (2, 1, 3)))
+        self.assertTrue(ab.kernel(aba))
+        self.assertFalse(group_kernel(aba))
+        # The entry of the second component differs from its chosen anchor.
+        offset = NFA(3, 2, 0, ((2, 1, 1), (1, 2, 0), (0, 1, 1)))
+        self.assertTrue(ab.kernel(offset))
+        self.assertFalse(ab.kernel(replace(offset, finish=1)))
+
+    def test_abelian_against_finite_quotient(self):
+        # Direct product reachability, independently of the SCC algorithm.
+        table = abelian_table(2, 12)
+        edges = tuple(product(range(2), (1, 2), range(2)))
+        for flags in product((False, True), repeat=len(edges)):
+            nfa = NFA(2, 0, 1, tuple(e for e, take in zip(edges, flags) if take))
+            self.assertEqual(abelian_kernel(nfa, 2), finite_kernel(nfa, table))
+        for d in range(1, 10):
+            for r in range(d):
+                a = NFA(d, 0, r, tuple((i, 1, (i+1) % d) for i in range(d)))
+                self.assertEqual(abelian_kernel(a, 1), mod_kernel(a))
+        self.assertTrue(Basis(0, "abelian").kernel(one_word(())))
+        self.assertFalse(Basis(0, "abelian").kernel(NFA(2, 0, 1, ())))
+        odd, _, _, _ = parity_example(1)
+        self.assertTrue(member(Basis(1, "abelian"), 1, odd))
+
     def test_mixed_primes_in_S3(self):
         # S3 maps onto C2 by sign and has no nontrivial 3-group quotient.
         group = transition_image(action_table(((1, 0, 2), (1, 2, 0)), 3))
@@ -1844,6 +1982,7 @@ class GroupTests(unittest.TestCase):
         dest = mu.multiply([mu.letters[0]]*2)
         a = fiber(mu, dest)
         self.assertFalse(group_kernel(a, 2))
+        self.assertTrue(abelian_kernel(a, 2))
         self.assertTrue(group_kernel(a, 3))
         for j in (2, 3, 4):
             for x, y in product(range(j), repeat=2):
@@ -2132,4 +2271,3 @@ class TraceTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
-

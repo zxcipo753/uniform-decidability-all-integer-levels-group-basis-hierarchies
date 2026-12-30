@@ -4,7 +4,7 @@
 \usepackage{microtype}
 \usepackage{hyperref}
 \hypersetup{colorlinks=true,linkcolor=black,citecolor=black,urlcolor=black,
-  pdftitle={Covering, Separation, and Membership at All Integer Levels Over a Group Basis},
+  pdftitle={Covering, Separation, and Membership at All Positive Integer Levels Over a Group Basis},
   pdfauthor={Qian Peng and Peiwei Wu}}
 \newtheorem{mainthm}{Theorem}
 \renewcommand{\themainthm}{\Alph{mainthm}}
@@ -35,7 +35,7 @@
 \widowpenalty=9000
 \raggedbottom
 
-\title{Covering, Separation, and Membership at All Integer Levels Over a Group Basis}
+\title{Covering, Separation, and Membership at All Positive Integer Levels Over a Group Basis}
 \author{Qian Peng\thanks{Corresponding author. \href{mailto:qianpeng@student.unimelb.edu.au}{qianpeng@student.unimelb.edu.au}.} \and Peiwei Wu}
 \date{December 29, 2026}
 
@@ -48,19 +48,23 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-Let $\G$ be a quotient-closed Boolean algebra of group languages on
-$A^*$. We decide finite-list covering, hence separation and membership,
-uniformly at every positive integer level of the hierarchy obtained by
-iterating Boolean polynomial closure from $\G$. We require a procedure
-that decides, for any regular $V$, whether $1\in\eta(V)$ for every
-morphism into a finite group with fibers in $\G$. Applying this test
-to regular traces of comparison trees that must share a root avoids
-any input bound on group orders or grades. Applications include all
-finite groups, finite $p$-groups and finite abelian groups. For all
-finite solvable groups, uniform covering is equivalent to level-one
-membership and to deciding whether finitely many partial injections
-extend to permutations generating a finite solvable group. We leave
-this extension problem open.
+For every input integer $n\ge1$ we decide finite-list covering at the
+$n$th Boolean polynomial closure of a quotient-closed Boolean algebra
+$\G$ of group languages, given a neutral-element test for $\G$.
+On any DFA over the input alphabet the test asks whether every finite
+group morphism with fibers in $\G$ maps some accepted word to the
+identity. Separation and membership follow at the same level.
+Regular traces certify group values at which an entire forest of
+comparisons can share one root. This removes the need for a prescribed
+bound on group orders or on the lengths of comparison chains.
+The test is effective for all finite groups, finite abelian groups
+and finite $p$-groups, uniformly in the prime.
+The argument also permits adjoining the fibers of an arbitrary
+supplied finite monoid morphism to the basis. For all finite solvable
+groups, uniform covering is equivalent to extending partial injections
+to permutations generating a finite solvable group. Even membership
+at level one on a binary alphabet suffices for this equivalence.
+The unrestricted solvable case remains open here.
 \end{abstract}
 
 \section{The decision problem}\label{sec:problem}
@@ -104,7 +108,20 @@ and any separator contains the identity fiber of its syntactic morphism.
 Thus full separation at the basis suffices. The algorithm calls $\N$
 on auxiliary regular languages that need not be unions of fibers of the
 input recognizer. A list of kernel labels for that recognizer alone
-does not provide these answers.
+does not provide these answers. For instance, the unary parity
+recognizer has the same kernel labels for the trivial basis and for
+length modulo three. Both parity classes contain multiples of three.
+The two predicates nevertheless disagree on $\{a\}$.
+
+The order of the quantifiers is
+$\forall\eta\,\exists w\in V\;(\eta(w)=1)$.
+An auxiliary automaton can be determinized over $A$ before each call.
+The algorithm needs no test over a larger alphabet. It uses no
+advice depending on $n$ and gives no elementary running-time bound.
+Section~\ref{sub:finitefactor} proves that the neutral test is necessary
+for uniform access to all positive half levels over a pure group basis.
+Even a program for all positive integer levels on the same alphabet
+need not supply the test uniformly.
 
 \paragraph{Recovering all coordinates.}
 Enumerate finite group tables and assignments of the letters. Keep a
@@ -130,21 +147,35 @@ $\eps$-approximation \cite[Lemma~24]{PZ19} already uses failed
 separations of $\{\eps\}$ from rating fibers, precisely the neutral
 tests above on those fibers.
 Their later reduction \cite{PZ24}, stated in \cite[Corollary~12.3]{PZ26},
-gives membership at level $i+1$
-from covering at level $i\ge1$. To apply it again one would need
-covering at $i+1$. Theorem~\ref{thm:main} supplies covering itself at the
-input level.
+gives membership at level $i+1$ from covering at level $i\ge1$.
+For a group basis with decidable separation this yields level-two
+membership \cite[Corollary~12.5]{PZ26}. Iteration would require
+level-two covering. Theorem~\ref{thm:main} supplies covering at level
+two and at every higher integer level, using only the indicated
+instances of basis separation.
 
-Li and ChatGPT \cite{Li} treat positive half levels and simultaneous
-comparisons on a given finite tree. We use their ideas of regular
-traces, repeated cuts and two approximation precisions. Their note
-\cite{LiNote} studies the Boolean step. In a separate paper
-\cite[Theorem~A]{LiBool} they construct a positive variety with
+There is a separate reduction for modular predicates in the presence
+of successor. Place, Ramanathan and Weil
+\cite[Corollary~5.2 and Section~5.3]{PRW} reduce covering for
+$\mathcal B\Sigma_n(<,{+}1,\mathrm{MOD})$ to covering for
+$\mathcal B\Sigma_n(<)$ for $n\ge1$. Together with \cite{PengWu}
+this already handles that logical fragment. It uses the special
+form of length congruences and the local predicates.
+
+The manuscript \cite{Li} in Wentao Li's research archive decides
+finite-list covering at positive half levels and simultaneous
+comparisons on a given finite tree. Its group-basis argument allows a finite quotient in addition to a group
+basis with decidable separation. We use the ideas of regular
+traces, repeated cuts and two approximation precisions from that work.
+A related note \cite{LiNote} studies an obstruction involving incomparable
+idempotents at the Boolean step. The construction in
+\cite[Theorem~A]{LiBool} gives a positive variety with
 decidable separation for which membership in both the second difference
 class and the Boolean closure is computably enumerable complete, even
 on two letters. Thus one cannot infer Boolean membership from positive
 separation in general. Here one finite certificate must handle
-comparison paths of every length.
+comparison paths of every length. A decision procedure for any
+one finite tree gives no criterion for stopping this search.
 
 \paragraph{Comparison with the two classical hierarchies.}
 Our companion paper \cite{PengWu} decides covering for every $n\ge0$
@@ -153,12 +184,12 @@ $\{\varnothing,\{\eps\},A^+,A^*\}$. Theorem~\ref{thm:main} recovers its
 positive Straubing--Th\'erien levels. For $A\ne\varnothing$ the
 dot-depth basis lies outside the group hypothesis, since some positive
 power of each letter has the same image as $\eps$ in any finite group.
-In a manuscript of the same date, Wu and Zhao \cite[Section~2]{WZ}
+Independently and contemporaneously, Wu and Zhao \cite[Section~2]{WZ}
 decide simultaneous agreement for an arbitrary finite list of states
 of a deterministic automaton, uniformly in the integer dot-depth
-level. Applying their test to tuples of final states of a product
-automaton gives finite-list covering, hence separation and membership,
-for dot-depth.
+level. They explicitly derive finite-list covering by testing tuples
+of final states of a product automaton. Both results therefore cover
+the dot-depth problem in its full finite-list form.
 
 \paragraph{Reduction for one finite coordinate.}
 In fact the Straubing--Th\'erien result of \cite{PengWu} already gives
@@ -204,9 +235,17 @@ coordinate, obtained by multiplying the coordinates of all its basis
 tests. Enumerating such coordinates therefore finds a cover whenever
 one exists. It gives no stopping rule when none exists. The issue is
 to decide that case without bounding the group orders in advance.
+Section~\ref{sub:finitefactor} shows how to retain an arbitrary
+supplied finite monoid coordinate alongside the group tests.
+Taking the finite coordinate to record emptiness gives the usual
+extension of a group basis by $\{\eps\}$, including dot-depth when
+the group basis is trivial.
 
 For the basis $\sol$ of all finite solvable groups, with derived length
-unbounded, we obtain a converse.
+unbounded, we obtain a converse. Throughout the paper, an inverse
+automaton has one partial injection per positive letter. Its edges
+for the corresponding reverse letter are exactly those of the inverse
+partial injection. We use the same convention for inverse graphs.
 
 \begin{mainthm}[Solvable groups]\label{thm:sol}
 The following problems are equivalent under effective reductions
@@ -229,8 +268,16 @@ generated subgroup of a finite-rank free group.
 \end{enumerate}
 \end{mainthm}
 
-The implication from (7) to (1) applies Theorem~\ref{thm:main} to the
-entire positive integer hierarchy. The equivalences leave open the
+Here an arrow means that a procedure for its source supplies one
+for its target. The eight reductions are
+\[
+ (1)\longrightarrow(2)\longrightarrow(3)\longrightarrow(4)
+ \longrightarrow(5)\longrightarrow(7)\longrightarrow(1),
+ \qquad (5)\longleftrightarrow(6).
+\]
+The last step of the cycle applies Theorem~\ref{thm:main}. In
+Section~\ref{sub:binary} we show that membership at level one over
+two letters already suffices. These equivalences leave open the
 existence of a decision procedure for unrestricted finite solvable groups.
 
 \begin{example}\label{ex:neutral}
@@ -268,7 +315,10 @@ Sections~\ref{sec:comparison}--\ref{sec:sound} describe the searches
 and prove soundness. Sections~\ref{sec:enlarge}--\ref{sec:complete}
 prove existence of a finite table, with bounds that need never be
 computed. Section~\ref{sec:groups} supplies procedures for $\N$ and
-Section~\ref{sec:sol} proves Theorem~\ref{thm:sol}.
+Section~\ref{sec:sol} proves Theorem~\ref{thm:sol}. As a comparison,
+for nilpotent groups with prime divisors in a nonempty set $S$,
+Section~\ref{sub:nil} shows that uniform covering is equivalent to
+testing membership in $S$, already detected by unary languages.
 Section~\ref{sec:weak} shows that decidable membership in a fixed basis
 can coexist with undecidable first-level membership.
 Section~\ref{sec:tests} describes the finite checks.
@@ -276,7 +326,7 @@ Section~\ref{sec:tests} describes the finite checks.
 \section{Comparisons and pointlike sets}\label{sec:comparison}
 
 Determinize the input automata and take the image morphism
-$\mu:A^*\to M$ of their joint transition action. We may include the
+$\mu:A^*\to M$ of their joint transition action, including the
 set of letters read as an extra component. All input languages are
 unions of fibers. We call elements of $M$ labels.
 
@@ -833,7 +883,22 @@ at stage $t+1$ and precision $N_1$, with second colors in $I'$ by the
 ideal property. Invoke the induction hypothesis at this threshold.
 An unchanged root already suffices. This proves the uniform assertion.
 
-Apply it at $I=D,t=0$ and use observation 2 at its input precision.
+In fact, for nonempty $I$ the same proof costs at most
+$\lambda(I)-1$ extra stages. When $\lambda(I)=1$, a replacement is
+impossible since it would have to lie in $I'=\varnothing$. The root
+is then unchanged. For greater height, if a replacement occurs then
+$I'$ is nonempty and its improved bound costs at most
+$\lambda(I)-2$ further stages. We retain the simpler bound in the
+lemma and in the grid construction. One stage can already be
+necessary at height two. Take $F=\{(a,1)\}$ on a unary alphabet with
+$B$ trivial. In the two-element monoid $D=\{1,0\}$ with absorbing
+zero and order $1<0$, put $P(u)=1$ for finite words and $P(u)=0$
+otherwise. This is multiplicative since factors of finite words are
+finite, and the infinite words form a closed set. At stage zero only
+the color $1$ is available, while $P(a^\omega)=0$. The idempotent
+enlargement supplies it at stage one.
+
+Apply the uniform assertion at $I=D,t=0$ and use observation 2 at its input precision.
 Approximate $(u,b)\in\langle F\rangle$ by a finite product at the output
 threshold, raised to at least $N$. Its certificate dominates $P(u)$
 and has a witness $N$-close to $u$. Decrease to $P(u)$ and let $N$
@@ -1534,6 +1599,130 @@ no elementary complexity claim.
 \end{proof}
 
 
+\subsection{Adjoining a finite quotient to the basis}\label{sub:finitefactor}
+
+The same algorithm works with one further piece of input, a morphism
+$\delta:A^*\to T$ to an arbitrary finite monoid, given by its table
+and the images of the letters. More precisely, all three decisions in
+Theorem~\ref{thm:main} hold with starting algebra
+\[
+ C=\Bool\bigl(\G\cup\{\delta^{-1}(t):t\in T\}\bigr)
+\]
+and with the original oracle for $\G$. This includes every explicitly
+given finite quotient-closed Boolean algebra by taking $\G$ trivial
+and using the product of the syntactic morphisms of its generators.
+The use of a finite coordinate alongside the group tests goes back to
+the half-level argument of \cite{Li}. We give the changes for Boolean
+levels because an idempotent of $T$ need not be its identity.
+
+Include $\delta$ in $\mu$ and write $\delta(m)$ for the corresponding
+projection of a label. Enumerating the recovered group coordinates
+together with $\delta$ enumerates the base tests. In the compact space,
+comparison at zero now means equality of \emph{both} $\gamma$ and
+$\delta$. The cut and power proofs in Lemma~\ref{lem:cuts} use only
+the quotient-closed Boolean algebra at zero. At index one, the
+successors of $\eps$ have values $(1,1_T)$, and the successors of $a$
+are $xay$ with these values on each flank. Indeed the marked cut
+forces both flank comparisons with $\eps$, and the converse follows
+by multiplication. The singleton assertions at higher indices persist.
+
+Let $U_t$ consist of the stripped requests from neutral rows with
+$\delta(m_r)=t$. These are regular languages obtained by restricting
+the starting states. Make just two changes to the table tests.
+\begin{itemize}
+\item For atoms use $U_{1_T}$ in place of $U$, on both flanks for a
+letter.
+\item For insertion at one from $s$, require
+$Z\subseteq U_{\delta(m_s)}$.
+\end{itemize}
+Thus the old root and each middle root agree at zero, as required
+by \eqref{eq:power}. At larger indices the retained comparison itself
+forces agreement at zero. This proves soundness with the same descent.
+In particular the tag of an insertion is still $\eps$. A tag tracks
+only $\gamma$, while the label tracks $\delta$.
+
+For completeness, Sections~\ref{sec:enlarge}--\ref{sec:transfer} use
+the positive comparisons through closedness, compatibility, cuts and
+the preceding-level agreement. All these properties still hold.
+In Section~\ref{sec:complete} the templates above $\eps$ now give
+representatives of finite value $1_T$, also after each marked cut.
+At an insertion at one the representative $v$ in
+\eqref{eq:restore} satisfies $p\le_1 v$, hence
+$\delta(v)=\delta(p)=\delta(m_s)$. This proves the two strengthened
+tests with semantic witnesses. The higher join and the choice of
+widths are unchanged. Since $\gamma(p)=1$ for every idempotent $p$,
+Lemma~\ref{lem:trace} still gives the required neutral rows, with
+their finite values already fixed by their labels.
+
+For instance, let $T$ record whether a word is empty. A nonempty
+idempotent has the absorbing value, so a rule requiring the identity
+of $T$ at every insertion would lose this case. The resulting basis
+is $\Bool(\G\cup\{\{\eps\}\})$. One may even adjoin all finite
+languages instead without changing any positive level. The first
+polynomial closure already contains singletons and length thresholds,
+hence all cofinite sets. It is a lattice, so it contains every finite
+modification of a basis language. Now use idempotence of $\Pol$,
+as in the dot-depth case of \cite[Section~1]{PengWu}.
+
+\paragraph{Half levels and the exact role of the oracle.}
+For either starting algebra the same tables decide covering at $P_n$
+for every $n\ge1$. We spell out the connection with the star test of
+\cite{Li}. Failure of covering is equivalent to the existence of
+$x\in\overline K$ and $y_i\in\overline{L_i}$ with $x\le_n y_i$ for
+every $i$. Such a star defeats any cover. Conversely, if no star
+exists, for each $x$ some obstacle contains no successor. Compactness
+of that obstacle gives a finite intersection of positive tests true
+at $x$ that misses it. A finite subcover of $\overline K$ finishes
+the argument. For an empty list of obstacles the star requires only
+$x\in\overline K$.
+
+Enumerate positive covers on one side. On the other side replace the
+path query by a row of nonempty trace with root label in the accepting
+set for $K$ and a permitted one-vertex $n$-branch for an accepting
+label of each $L_i$. Soundness serves these children together.
+Conversely, at a star center the full profile $\Pi_n(x)$ contains a
+singleton template for each requested child. Attaching full profiles
+as above gives the row even with top width $K_n=1$. This recovers half-level
+covering under the neutral-test hypothesis. In the pure group case
+the hypothesis is also necessary for a procedure covering \emph{all}
+positive half levels. At $P_1$, failure to separate $\{\eps\}$ from
+$V$ is exactly $\N(V)$, since a marked product containing $\eps$ has
+no markers.
+
+\paragraph{Why the converse changes at integer levels.}
+Over a fixed unary alphabet, even a program for covering at
+\emph{all} positive integer levels does not uniformly supply $\N$.
+This holds even when the basis is promised finite but no presentation
+of it is supplied. To see this,
+write $\G_q$ for the algebra of length tests modulo $q$, with
+$q=1$ giving the trivial basis. At every positive integer level
+$B_n(\G_q)$ consists exactly of the ultimately $q$-periodic languages.
+Indeed finite unions of single lengths and arithmetic progressions
+of step $q$ are closed under Boolean operations and marked products,
+and length thresholds together with the basis suffice at level one.
+
+For an input list $K,L_1,\ldots,L_d$ the covering test has two parts.
+First, no word may belong to all $d+1$ input languages. Second, no residue
+modulo $q$ may contain infinitely many words of \emph{each} language.
+Both conditions are necessary since finitely many cover pieces
+stabilize on a common tail of every residue. They suffice by covering
+each residue with infinitely many words of $K$ above a common
+threshold, then covering the remaining words of $K$ individually.
+If $q$ is coprime to the eventual periods of all input languages,
+every infinite one meets every residue infinitely often. The answer
+then coincides with the answer at $q=1$.
+
+Given a machine, take $q=1$ if it never halts, and otherwise the
+first prime greater than its halting time. We can produce a total
+covering program uniformly. On each input compute positive eventual
+periods by determinization and simulate the machine through their
+maximum. On observing a halt use the prescribed prime. Otherwise
+answer for $q=1$, which remains correct after any later halt.
+But $\N(\{a\})$ holds exactly when $q=1$. Recovering the neutral test
+even from the code of this program would decide nonhalting. This
+separates the two uniform inputs. Each individual $\G_q$ has a
+decidable neutral test.
+
 \section{Deciding the neutral-element predicate}\label{sec:groups}
 
 \subsection{Finite coordinates and length tests}
@@ -1610,9 +1799,14 @@ and closedness gives the converse. Having the same images in finite
 quotients implies having the same closure, and closure commutes with
 finite unions.
 
-To test identity membership on the right, build an automaton for the
-concatenation of the stars of the basis words and their inverses,
-followed by $b$. Include empty edges at every vertex and saturate them
+For each $i$ let $S_i$ be a finite set of words generating $C_i$ as
+a subgroup. To test identity membership on the right, use an automaton for
+\[
+ (S_1\cup S_1^{-1})^*\cdots(S_k\cup S_k^{-1})^*b .
+\]
+Each star allows arbitrary interleavings of the generators of one
+subgroup and their inverses. Include empty loops at every vertex and
+saturate the empty edges
 under composition and under cancellation of a letter and its inverse
 around an empty path. Each added edge represents a word freely reducing
 to the identity. Conversely any word reducing to the identity decomposes
@@ -1645,12 +1839,16 @@ an image for each letter, obtaining a word morphism whose joint image
 lies inside the relation. For a union of fibers the predicate holds
 exactly when it holds on some fiber, since a finite product combines
 the counterexamples otherwise. This equivalence uses all assignments
-of the letters. For instance, $\mathrm{MOD}$ permits only the single
-length assignment at each modulus.
+of the letters. For $\mathrm{MOD}$ a single canonical length map
+suffices at each modulus. Distinct letters must have the same image
+in every coordinate, though this common image need not be the
+standard generator.
 
 \section{The solvable-group obstruction}\label{sec:sol}
 
-We prove Theorem~\ref{thm:sol}. The implications
+We prove Theorem~\ref{thm:sol}. All arrows transform procedures.
+In particular, (5) requires an output list of generators, and a
+reduction may make several calls to its input procedure. The implications
 $(1)\Rightarrow(2)\Rightarrow(3)$ follow by using the complement as
 sole obstacle and then restricting inputs. The step from loop languages
 to extension, $(3)\Rightarrow(4)$, follows from the level-one
@@ -1672,8 +1870,8 @@ value of the injection named $a$, with its reverse labeled $\bar a$.
 In the language problem $a,\bar a$ are \emph{independent letters}.
 Work in one connected component at a time. Component extensions combine
 by disjoint union since the resulting group embeds in the product of
-the component groups. Conversely each component embeds in a global
-extension. An empty set presents no constraint.
+the component groups. Conversely any global extension restricts the embedding to
+each component, with the same ambient action. An empty set presents no constraint.
 
 \begin{proposition}\label{prop:loop}
 For any pseudovariety $\HH$ of finite groups, let $\Gamma$ be a finite
@@ -1780,7 +1978,10 @@ of $L$. Every vertex is reachable, and a return path from it
 distinguishes it from every other vertex and from the failure sink,
 if reachable. Completing partial maps by that sink preserves equality
 of transformations. Thus on these inverse monoids the two tests
-agree, as Proposition~\ref{prop:loop} also shows directly.
+agree. This also follows from the discussion before
+\cite[Theorem~4.1]{AS03} by sandwiching $\mathbf J*\HH$ between
+$\mathbf{Sl}*\HH$ and $\mathbf{DA}*\HH$. Proposition~\ref{prop:loop}
+gives a language proof.
 
 \subsection{Computing closure from extension}\label{sub:closure}
 We prove $(4)\Rightarrow(5)$ for any nontrivial extension-closed
@@ -1849,7 +2050,10 @@ separates the word.
 
 The retraction of $U$ killing the complementary free generators is
 continuous. Its fixed set $C$ is closed in $U$, hence in $F$. We obtain
-$C=\cl_{\HH}(H)$ and can output its spanning-tree basis.
+$C=\cl_{\HH}(H)$ and can output its spanning-tree basis. This
+construction used only the answers on the finitely many quotient
+graphs. The embedding and the prime used to prove closedness need
+never be found.
 
 \subsection{Density and the regular kernel}\label{sub:density}
 Problem (5) decides (6) by testing whether every free generator lies
@@ -1868,8 +2072,8 @@ passing subgroup is the closure. Inclusion of finitely generated
 subgroups is tested generator by generator. This proves $(6)\Rightarrow(5)$.
 
 For $\mathbf G_p$, density means that the generators span the
-abelianization modulo $p$. Failure gives a cyclic quotient of order
-$p$ missing the subgroup. Conversely any proper image in a finite
+abelianization modulo $p$. Failure gives a surjection onto $C_p$
+that kills the subgroup. Conversely any proper image in a finite
 $p$-group lies in a maximal subgroup, normal of index $p$. For the
 last fact take a central subgroup of order $p$. If it lies in the
 maximal subgroup, use induction in the quotient. Otherwise the two
@@ -1899,6 +2103,114 @@ action separating them assigns inverse permutations to inverse letters,
 and every such path moves the first vertex. Finite products combine
 all the pair tests.
 
+\subsection{Two letters suffice for the solvable obstruction}\label{sub:binary}
+
+The dependence on the alphabet in Theorem~\ref{thm:sol} can be
+reduced further. Each of the following procedures alone would decide
+all seven problems.
+\begin{itemize}
+\item Decide $B_1(\sol)$ membership on binary loop languages of
+strongly connected directed graphs in which one letter is a permutation
+and the other a partial injection.
+\item Decide the solvable neutral predicate on binary path languages
+between distinct vertices of such graphs.
+\item Compute prosolvable closure generators in the free group of rank two.
+\end{itemize}
+The converse implications are restrictions of (2), (7) and (5).
+The two letters in the first two assertions are ordinary input
+letters. They do not form a letter and its formal inverse.
+
+First, the loop criterion of Proposition~\ref{prop:loop} holds for any
+strongly connected directed graph of partial injections. In the
+forward construction from an action, simply use its assigned
+permutations. In the other direction the annotated-subword proof uses
+return paths, injectivity and closure of loops under concatenation.
+Strong connectivity supplies all the return paths, and right
+multiplication on cosets now realizes every directed edge as given.
+Likewise for vertices $x\ne y$, a morphism avoiding $1$ on all paths
+from $x$ to $y$ gives a graph map into an action separating them.
+Indeed the image of those paths is a full right coset of the loop
+image at $x$, so this coset differs from that at $x$. Conversely
+such an action avoids $1$ on those paths. Taking products over pairs
+gives an embedding. This proves that either language test decides
+extension for the indicated binary graphs.
+
+For (4) we adapt the layered encoding of Etedadialiabadi and Gao
+\cite[Theorem~3.13, Definition~4.7 and Theorems~4.8--4.9]{EG}.
+They use a cyclic shift and prove an instance equivalence for
+extensions to groups with prescribed prime divisors. Here we need
+solvability and strong connectivity for the two language tests.
+Work in one connected component $X$ of the undirected edge graph.
+List the partial injections and their partial inverses as
+$f_0,\ldots,f_{d-1}$, where $d$ is twice the number of input maps.
+An empty list always extends. On $X\times\mathbb Z/d\mathbb Z$ use
+the two letters
+\[
+ (x,j)a=(x,j+1),\qquad (x,j)b=(f_j(x),j)
+       \quad\text{when }f_j(x)\text{ is defined}.
+\]
+Here $a$ is defined everywhere. The directed graph is strongly connected since
+one can shift to the required layer for either orientation of each
+edge, then shift to any desired final layer.
+
+If the original maps on this component extend on $Y$ with solvable
+group $G$, use their
+extensions and the corresponding inverses on the layers of
+$Y\times\mathbb Z/d\mathbb Z$. The generated group lies in
+$G^d\rtimes C_d$, with the cyclic group permuting the factors, and is
+solvable. Conversely, for any solvable extension of the two letters,
+the permutations $a^j b a^{-j}$ extend $f_j$ on the copy $X\times\{0\}$
+under our right-action convention. They generate a subgroup of the
+extending group. This direction needs no assumption on the order of
+$a$ outside the prescribed vertices. The construction uses $d|X|$
+vertices before adding a possible failure sink.
+
+For the rank assertion, take $r\ge1$ and map $F(a,b)$ onto $C_r$ by
+sending $a$ to a generator and $b$ to $1$. The kernel is open and has
+Schreier basis
+\[
+ a^r,\qquad a^j b a^{-j}\quad(0\le j<r).
+\]
+Indeed the $a$-edges form a cycle with a $b$-loop at each vertex.
+The last $r$ generators span a free factor $D$ of the kernel.
+By the induced-topology and retraction arguments of
+Section~\ref{sub:closure}, $D$ is closed and carries its full
+prosolvable topology. Embed the input free group as $D$, compute the
+ambient closure and rewrite its generators in this basis. They lie
+in $D$, so free reduction removes the complementary generator.
+Rank zero is trivial. This argument concerns closure. Testing density
+in the ambient rank-two group would fail for every subgroup of a
+proper closed $D$.
+
+The same three restrictions suffice for any nontrivial
+extension-closed $\HH$. Choose a prime $p$ with $C_p\in\HH$.
+For the binary graph take the number of layers to be a power of $p$
+at least $d$, leaving $b$ undefined on surplus layers and using
+identities there in the extension. For the rank reduction take a
+cycle of $p$-power length at least $r$ and use just the first $r$
+conjugates as a free factor. Extension closure supplies the required
+cyclic groups and the wreath products.
+
+The prime need not be supplied. For each prime $q$ try a directed
+$q$-cycle for $a$ with $b$ nowhere defined. Extension is possible
+exactly when $C_q\in\HH$, since the order of any extending permutation
+is divisible by $q$. Either binary test decides extension on this
+graph. With a rank-two closure procedure, test instead whether
+$a\notin\cl_{\HH}(\langle a^q\rangle)$ in $F(a,b)$. This too is
+equivalent to $C_q\in\HH$. If $C_q$ is absent, every allowed image
+of $a$ has order coprime to $q$ and is generated by its $q$th power.
+If present, map $a$ to a generator of $C_q$ and $b$ to $1$.
+The search succeeds by Cauchy's theorem and nontriviality.
+
+For all finite solvable groups, the unary case has no such
+obstruction. Every partial injection
+extends by closing its chains into cycles. In rank one every subgroup
+is closed, and the neutral predicate is the length test of
+Section~\ref{sec:groups}. Every unary regular language is ultimately
+periodic and belongs to $B_1(\sol)$ by combining length thresholds
+with cyclic congruences. Thus two letters already capture the full
+decision problem, while one letter admits direct algorithms.
+
 \begin{example}\label{ex:a5}
 For a positive onto morphism $\nu:A^*\to A_5$, every fiber passes
 the solvable predicate. In fact the joint image of $\nu$ and any
@@ -1916,11 +2228,91 @@ remains unresolved here. The density theorem for supersolvable groups
 why the full-group kernel cannot be substituted for the solvable one.
 
 
+\subsection{Nilpotent groups with prescribed primes}\label{sub:nil}
+
+The density computation in Section~\ref{sub:density} also gives a
+precise intermediate case. Let $S$ be a nonempty set of primes and
+let $\HH_S$ consist of the finite nilpotent groups whose orders have
+all their prime divisors in $S$. For $\G_{\HH_S}$ the following
+procedures compute one another uniformly:
+\begin{itemize}
+\item testing membership of a prime in $S$,
+\item deciding $\N$ on regular languages,
+\item deciding covering at all positive integer levels,
+\item deciding membership at level one on a unary alphabet.
+\end{itemize}
+For the set of all primes, computability of the nilpotent kernel
+is due to Almeida, Shahzamanian and Steinberg
+\cite[Proposition~2.2, Corollary~2.8 and Theorem~3.2]{ASS}.
+We explain why a membership test for $S$ suffices even when we
+cannot decide whether $S$ is finite.
+
+Use Lemma~\ref{lem:scc}. One and the same product $H_1\cdots H_k b$
+in that finite union must hit the identity in every allowed quotient.
+Otherwise a finite direct product combines the obstructions. For a
+fixed product, it suffices to test every $p\in S$ separately in the
+pro-$p$ topology. Indeed a finite nilpotent group is the direct
+product of its Sylow subgroups. Every subgroup of this product splits
+as the product of its projections, since powers isolate each component
+by the Chinese remainder theorem. Thus the choices in the different
+Sylow factors can be combined separately for each $H_i$. The order of
+these tests matters. The language $a(aa)^*\cup b(bbb)^*$ passes every
+single-prime test, yet fails in $C_2\times C_3$ when $a,b$ generate
+the respective factors.
+
+For each $H_i$ enumerate the finite list of candidate overgroups
+from Section~\ref{sub:density}. For a candidate of rank $r$ write the
+generators of $H_i$ in its free basis and form the matrix of exponent
+sums. The candidate passes at $p$ precisely when this matrix has rank
+$r$ modulo $p$. Discard candidates of smaller rational rank. For
+each remaining candidate of positive rank take the prime divisors
+of one nonzero minor of order $r$, and let $E$ be their finite union
+over all candidates and factors. Rank zero gives no exceptions.
+Outside $E$ the passing lists are constant. At an exceptional prime
+they can only shrink. The greatest passing subgroup for each factor
+at any prime is therefore contained in its value at a prime outside
+$E$.
+
+Test the closed product in \eqref{eq:closedprod} at one prime outside
+$E$, whether or not that prime belongs to $S$. Failure rules out the
+product for every prime, so nonemptiness of $S$ rules it out for
+$\HH_S$. On success it remains to test only the primes of $E\cap S$.
+This gives the neutral test, and Theorem~\ref{thm:main} gives covering
+and hence unary membership at level one.
+
+Conversely, for each prime $q$ the unary language $(a^q)^*$ belongs
+to $B_1(\G_{\HH_S})$ exactly when $q\in S$. In fact this holds at
+every positive integer level. If $q\in S$ use the cyclic group of
+order $q$. Otherwise every finite expression uses some common period
+$d$ coprime to $q$ for all its basis tests. Ultimate periodicity with
+period $d$ is preserved by Boolean operations and by marked products.
+For the latter, write each length set as a finite union of singletons
+and progressions of step $d$ and add lengths. The multiples of $q$
+cannot have such a period.
+
+In fact unary membership at any positive integer level still reduces
+to prime membership when $S$ may be empty. Compute the least eventual
+period from the unary orbit. It divides every eventual period, so all
+its prime divisors must lie in $S$. Conversely, under that condition
+the period is available as a cyclic test. Length thresholds at level
+one handle the finite prefix.
+
+To compute $\N$ or covering over arbitrary alphabets uniformly from
+prime membership, one extra bit distinguishing $S=\varnothing$ is
+necessary and sufficient if empty sets are allowed. The empty set
+gives the trivial basis. Conversely $\N(\{a\})$ holds exactly in this
+case, and binary $B_1$ membership of $(ab)^*$ detects nonemptiness by
+the argument in the next section, which works also modulo two.
+No procedure making finitely many prime queries on the empty set can
+distinguish it from every singleton.
+
 \section{Why membership in the basis does not suffice}\label{sec:weak}
 
 Auinger and Steinberg \cite{AS03} constructed proper pseudovarieties
 of solvable groups with decidable group membership and undecidable
-extension of partial permutations. For their full language bases,
+extension of partial permutations. Their Theorem~4.1 also gives
+undecidable membership for $\mathbf J*\mathbf U$ for the class
+$\mathbf U$ constructed there. For their full language bases,
 membership is decidable by testing the syntactic monoid, while
 Proposition~\ref{prop:loop} gives undecidability at level one.
 This phenomenon for specially chosen classes leaves the case of all
@@ -2016,10 +2408,14 @@ of Section~\ref{sec:groups}.
 
 \section{Finite checks and their scope}\label{sec:tests}
 
-The accompanying program \texttt{verify.py} implements both searches.
-Here we explain the finite tests most sensitive to quantifier order.
-The implementation uses the standard Python library. Input conventions
-and a reproducible example are given in the accompanying documentation.
+The accompanying program \texttt{verify.py} implements both searches
+for Theorem~\ref{thm:main}. Its neutral-test callback takes a finite
+automaton with possible empty transitions, equivalent by determinization
+to the DFA interface. Built-in tests cover a finite permutation
+action, length congruences, all finite groups, finite $p$-groups
+and finite abelian groups.
+The searches are exhaustive and can be impractical even on small
+inputs. The documentation gives input conventions and a unary example.
 
 An optional certificate must use immutable, reusable data. States,
 rows and each row's list of rules must be tuples. The checker reads
@@ -2076,6 +2472,18 @@ exactly the closure. Changing the entry conjugates the loop subgroup.
 The accepting paths now give the closed products of
 \eqref{eq:closedprod}, tested by free cancellation.
 
+For abelian groups choose a base vertex in each component and record
+the vector $v_x$ of letter counts on one path from the base to $x$.
+An internal edge $x\xrightarrow{a}y$ contributes the lattice generator
+$v_x+e_a-v_y$, with $e_\eps=0$. A traversal from $o$ to $z$ contributes
+the offset $v_z-v_o$, to which we add the intervening edge vectors.
+Indeed changing the base to the entry vertex changes each path vector
+by the same translation modulo the lattice. The program keeps a
+separate coset for each itinerary and solves its integer membership
+test by Euclidean row operations. For the other search, reduction of
+the count vector modulo a common $d$ suffices, since every finite
+abelian assignment factors through such a map.
+
 \paragraph{Finite tests for nonpointlikeness.}
 On a fixed coordinate record just the group value at depth zero.
 At depth $j$ record all tuples of at most $r$ marked letters with
@@ -2102,7 +2510,10 @@ branches, the sandwich inclusion and idempotence of the old label.
 The suite compares the full-group kernel with weak conjugation
 \cite{Ash} on 51 transition systems and tests 528 combinations of
 connected two-vertex inverse graphs with independent binary group
-assignments to signed letters. It also tests finite prefixes of
+assignments to signed letters. On all two-state two-letter transition
+relations with distinct fixed endpoints, it compares the lattice
+answer with direct reachability modulo twelve. This comparison concerns
+only these finite instances. The suite also tests finite prefixes of
 Proposition~\ref{prop:fixed}, deletion of predecessor permissions,
 a necessary grade transfer, small certificate enumeration, nested
 grid products and restrictions, and signatures against literal marked
@@ -2112,21 +2523,30 @@ these arguments nor decide the unrestricted solvable kernel.
 
 \section*{Formalization}
 \pdfbookmark[1]{Formalization}{formal}
-Lean~4 proofs cover all 22 numbered results. Theorem~\ref{thm:main}
-gives a terminating, correct algorithm at every positive integer level
-given a neutral test correct on all deterministic finite automata over
-the alphabet. The proofs supply the tests in Corollary~\ref{cor:bases}.
-Theorem~\ref{thm:sol} gives eight reductions and leaves unrestricted
-solvable decidability open. No elementary time bound is claimed.
+The Lean~4 companion proves the 22 numbered theorems, propositions,
+lemmas and corollaries. For Theorem~\ref{thm:main} it proves termination
+and correctness relative to a neutral test correct on every DFA over
+the given alphabet. The formal level is indexed by $n+1$ for
+$n\in\mathbb N$ starting at zero. The algorithm augments its joint
+action with the set of letters read. The companion supplies the five tests of
+Corollary~\ref{cor:bases} and the eight transformations in
+Theorem~\ref{thm:sol}. The latter supply no unconditional algorithm for
+all solvable groups. No running-time estimate is formalized.
 
-For Propositions~\ref{prop:nonuniform} and~\ref{prop:fixed}, the formal
-proofs use program codes and pairwise coprime moduli in place of the
-prime constructions. Examples~\ref{ex:neutral} and~\ref{ex:a5}, the Python
-code and the experiments in Section~\ref{sec:tests} are outside their scope.
+The formal cover search enumerates expressions directly. Its other
+search can guess a subset of the neutral rows and check each one.
+The formal decomposition in Lemma~\ref{lem:scc} uses state elimination, and the
+abelian procedure searches for a lattice witness or a separating
+cyclic quotient. The formal proofs in Section~\ref{sec:weak} use
+program codes and pairwise coprime moduli. The sharper stage count
+in the proof of Lemma~\ref{lem:enlarge}, the consequences in
+Sections~\ref{sub:finitefactor}, \ref{sub:binary} and~\ref{sub:nil},
+Examples~\ref{ex:neutral} and~\ref{ex:a5}, and the Python implementation
+and experiments of Section~\ref{sec:tests} are outside this scope.
 
 \section*{Author contributions and use of AI}
 \pdfbookmark[1]{Author contributions and use of AI}{contributions}
-Qian Peng and Peiwei Wu conceived the research program, shaped the mathematical framework and proof strategy, reviewed and revised the manuscript and the Lean 4 formalization scope, and take responsibility for the content of the paper. AI assistants (Antigravity and Codex) contributed to proof exploration, Lean 4 formalization, verification scripting, and manuscript drafting.
+Qian Peng and Peiwei Wu conceived the research program, shaped the framework and proof strategy, and take responsibility for the content of the paper. AI assistants (Antigravity and Codex) contributed to proof exploration, verification scripting, Lean 4 formalization, and manuscript drafting.
 
 \begin{thebibliography}{99}
 \pdfbookmark[1]{References}{references}
@@ -2138,6 +2558,12 @@ J.~Almeida.
 Pseudovarieties of semigroups.
 \emph{Asian-European Journal of Mathematics}
 \textbf{19}(2) (2026), 2540007. \doi{10.1142/S1793557125400078}.
+
+\bibitem{ASS}
+J.~Almeida, M.~H. Shahzamanian and B.~Steinberg.
+The pro-nilpotent group topology on a free group.
+\emph{Journal of Algebra} \textbf{480} (2017), 332--345.
+\doi{10.1016/j.jalgebra.2017.03.009}.
 
 \bibitem{Ash}
 C.~J. Ash.
@@ -2159,6 +2585,11 @@ finite monoids.
 \emph{Transactions of the American Mathematical Society}
 \textbf{356}(2) (2004), 805--851. \doi{10.1090/S0002-9947-03-03358-0}.
 
+\bibitem{EG}
+M.~Etedadialiabadi and S.~Gao.
+Extension properties for partial permutations.
+\href{https://arxiv.org/abs/2610.04870}{arXiv:2610.04870}, 2026.
+
 \bibitem{HRS}
 K.~Henckell, J.~Rhodes and B.~Steinberg.
 Aperiodic pointlikes and beyond.
@@ -2166,19 +2597,16 @@ Aperiodic pointlikes and beyond.
 \textbf{20}(2) (2010), 287--305. \doi{10.1142/S0218196710005662}.
 
 \bibitem{Li}
-W.~Li and ChatGPT.
 \href{https://github.com/VictorLiwentao/math/blob/804a07995a7abb056bd653d0f52bec2808c969b2/docs/research-notes/regular-languages/dot-depth/paper.tex}{Separation at every half level of concatenation hierarchies with finite or group bases}.
-Research manuscript, December 2026.
+Research manuscript in Wentao Li's archive, December 2026.
 
 \bibitem{LiNote}
-W.~Li and ChatGPT.
 \href{https://github.com/VictorLiwentao/math/blob/804a07995a7abb056bd653d0f52bec2808c969b2/docs/research-notes/regular-languages/dot-depth/dotdepth.md}{A reduction of the Boolean step to two incomparable idempotents}.
-Research note, December 2026.
+Research note in Wentao Li's archive, December 2026.
 
 \bibitem{LiBool}
-W.~Li and ChatGPT.
 \href{https://github.com/VictorLiwentao/math/blob/804a07995a7abb056bd653d0f52bec2808c969b2/docs/research-notes/regular-languages/boolean-closure/paper.tex}{Decidable separation with undecidable Boolean closure}.
-Research manuscript, December 2026.
+Research manuscript in Wentao Li's archive, December 2026.
 
 \bibitem{MSW}
 S.~Margolis, M.~Sapir and P.~Weil.
@@ -2203,19 +2631,26 @@ The pro-supersolvable topology on a free group: deciding denseness.
 Q.~Peng and P.~Wu.
 Uniform decidability of all integer levels of the dot-depth and
 Straubing--Th\'erien hierarchies.
-Zenodo, 2026. \mbox{\doi{10.5281/zenodo.25756217}}.
+Zenodo, 2026. \mbox{\doi{10.5281/zenodo.25767332}}.
 
 \bibitem{Pin}
 J.-\'E.~Pin.
 \href{https://www.irif.fr/~jep/PDF/DotDepth.pdf}{The dot-depth hierarchy, 45 years later}.
 In \emph{The Role of Theory in Computer Science: Essays Dedicated to
 Janusz Brzozowski}, World Scientific, 2017, 177--201.
+\doi{10.1142/9789813148208_0008}.
 
 \bibitem{PW97}
 J.-\'E.~Pin and P.~Weil.
 Polynomial closure and unambiguous product.
 \emph{Theory of Computing Systems} \textbf{30}(4) (1997), 383--422.
 \doi{10.1007/BF02679467}.
+
+\bibitem{PRW}
+T.~Place, V.~Ramanathan and P.~Weil.
+Covering and separation for logical fragments with modular predicates.
+\emph{Logical Methods in Computer Science} \textbf{15}(2) (2019),
+article 11. \doi{10.23638/LMCS-15(2:11)2019}.
 
 \bibitem{PZ19}
 T.~Place and M.~Zeitoun.

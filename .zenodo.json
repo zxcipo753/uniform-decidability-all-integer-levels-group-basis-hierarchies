@@ -1,9 +1,8 @@
 {
-  "title": "Covering, Separation, and Membership at All Integer Levels Over a Group Basis",
+  "title": "Covering, Separation, and Membership at All Positive Integer Levels Over a Group Basis",
   "upload_type": "publication",
   "publication_type": "preprint",
   "publication_date": "2026-12-29",
-  "version": "1.0.2",
   "license": "cc-by-4.0",
   "creators": [
     {
@@ -15,18 +14,19 @@
       "orcid": "0009-0008-3096-1669"
     }
   ],
-  "description": "For a quotient-closed Boolean algebra of group languages, a single algorithm decides covering, separation and membership at every positive integer level of iterated Boolean polynomial closure. It uses a test for whether the image of a regular language contains the identity under every finite group morphism whose fibers belong to the basis. Regular trace languages encode the requirement that several comparison trees share one root. The search requires no bound on group orders or grades. Applications include explicit finite group bases, modular length tests, all finite groups, finite p-groups uniformly in the prime, and finite abelian groups. For finite solvable groups the seven problems, including the extension of partial injections, are equivalent under effective reductions. Their unrestricted decidability remains open here. The Lean 4 companion proves the 22 numbered results, including termination relative to the neutral test and the eight reductions. The finite examples and Python tests are separate. No elementary running-time bound is claimed.",
+  "description": "For a quotient-closed Boolean algebra of group languages we decide finite-list covering, separation and membership uniformly at every positive integer level of iterated Boolean polynomial closure. The input test asks, on any DFA over the given alphabet, whether every allowed finite group morphism sends some accepted word to the identity. Regular traces allow one root to serve an entire forest of comparisons without a bound on group orders or comparison chains. The argument permits an additional finite monoid morphism. For finite nilpotent groups with prime divisors in a nonempty set, uniform covering is equivalent to testing membership in that set. For all finite solvable groups, even binary first-level loop membership is equivalent to the extension problem for partial injections. Unrestricted solvable decidability remains open here. The Lean 4 companion proves all 22 numbered results relative to a neutral test for Theorem A, leaving unrestricted solvable decidability, Examples 1.1 and 11.2, Sections 5, 9.4, 11.4, and 11.5, and Section 13 outside its scope.",
   "related_identifiers": [
+    {
+      "identifier": "10.5281/zenodo.25760405",
+      "scheme": "doi",
+      "relation": "isVersionOf",
+      "resource_type": "publication-preprint"
+    },
     {
       "identifier": "https://github.com/zxcipo753/uniform-decidability-all-integer-levels-group-basis-hierarchies",
       "scheme": "url",
       "relation": "isSupplementedBy",
       "resource_type": "software"
-    },
-    {
-      "identifier": "10.5281/zenodo.25760405",
-      "scheme": "doi",
-      "relation": "isVersionOf"
     }
   ],
   "contributors": [
@@ -35,5 +35,7 @@
       "orcid": "0009-0009-2486-2485",
       "type": "ContactPerson"
     }
-  ]
+  ],
+  "version": "1.1.0",
+  "notes": "The title of v1.0.0–v1.0.2 was “Covering, Separation, and Membership at All Integer Levels Over a Group Basis”."
 }
