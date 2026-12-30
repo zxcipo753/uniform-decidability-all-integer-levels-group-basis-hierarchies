@@ -5,11 +5,24 @@ Correspondence to [Qian Peng](mailto:qianpeng@student.unimelb.edu.au)
 
 [LaTeX source](main.tex) · [Python implementation](verify.py) · [Citation](CITATION.cff) · [Proof archive](GroupBasis-lean4-source.tar.gz)
 
-The [published preprint](https://doi.org/10.5281/zenodo.25770044) appeared as
-*Covering, Separation, and Membership at All Integer Levels Over a Group Basis*.
-The word *Positive* specifies the levels in Theorem A. The DOI identifies
-the earlier text. This source package includes additional analytic
-consequences and an abelian implementation.
+[Published preprint and proof archive](https://doi.org/10.5281/zenodo.25776891) · [All releases](https://doi.org/10.5281/zenodo.25760405)
+
+This source revision prepares version 1.2.0. The published version linked
+above is 1.1.0. Its PDF describes that version. The revised text is supplied
+as TeX source. The original title through 1.0.2 was *Covering, Separation,
+and Membership at All Integer Levels Over a Group Basis*.
+
+Section 9.5 computes a single group coordinate of least image order
+preserving all rooted comparison and agreement trees for a fixed labeling
+and highest positive index. Their sizes are unrestricted. The root word
+is free, all edges point away from it and a supplied finite monoid
+coordinate stays fixed. Over the pure group basis, combining levelwise
+decidability with [star-free covering](https://doi.org/10.1145/3733831)
+also gives the first successful half or integer level and a least-order
+coordinate for covering at all positive levels on a fixed recognizer.
+For a labeling onto a group, the quotient by the neutral kernel is the
+coarsest sufficient tree coordinate. Section 5 bounds the number of strict corrections
+and Section 12 identifies the many-one degree of the fixed-basis example.
 
 Given a quotient-closed Boolean algebra $\mathcal G$ of group languages, put
 $B_0=\mathcal G$ and $B_n=\operatorname{Bool}(\operatorname{Pol}(B_{n-1}))$.
@@ -38,7 +51,7 @@ extension problem for partial injections are equivalent. The theorem
 also identifies equivalent subgroup closure, density and neutral-element
 problems. The unrestricted extension problem remains open here.
 
-Our [companion paper on dot-depth and Straubing–Thérien](https://doi.org/10.5281/zenodo.25767332)
+Our [companion paper on dot-depth and Straubing–Thérien](https://github.com/zxcipo753/uniform-decidability-all-integer-levels-dot-depth-straubing-therien)
 treats both hierarchies starting at level zero. Section 1 shows how a
 finite transducer reduces covering for any supplied joint finite group
 coordinate to Straubing–Thérien covering at the same level. Theorem A
@@ -55,17 +68,19 @@ supplied bound. Corollary 10.2 provides the tests for all five families.
 Theorem B gives eight effective reductions among seven problems.
 It leaves unrestricted solvable decidability open.
 
-The sharper stage bound in Section 5, the finite monoid and half-level
-arguments and unary obstruction in Section 9.4, the binary and rank-two reductions in Section
-11.4 and the prime-set characterization in Section 11.5 are proved on
-paper. Examples 1.1 and 11.2, the Python implementation and experiments
-in Section 13 are also outside the formal inventory.
+Lemma 5.1 is included. Its sharper count, the finite-monoid, half-level
+and unary arguments in Section 9.4, the tree, all-level covering and
+minimum-coordinate results in Section 9.5, the binary and rank-two reductions in
+Section 11.4, the prescribed-prime characterization in Section 11.5
+and the completeness observation after Proposition 12.2 are proved
+on paper. Examples 1.1 and 11.2 and the Python implementation and
+experiments in Section 13 also lie outside the formal inventory.
 
-The proof sources, both archived replay records and the compressed
-export come from the published preprint. The statement locations,
-source hashes and scope notes accompany the present TeX file. All
-22 statement texts are unchanged. Inspect the extracted README and
-SCOPE files for the correspondence and instructions for a fresh replay.
+All 22 statement texts, Lean sources, printed signatures, axiom reports,
+kernel verdicts and the compressed export are unchanged from the published
+archive. The package binds them to this TeX source. Its README documents
+the replay script and environment log changes. This binding records no
+new kernel run. See SCOPE.md inside the archive for the precise correspondence.
 
 ## Reproduction
 
@@ -128,9 +143,9 @@ numbered from zero.
 The callback receives an `NFA` with one start and one finish. In its
 edge triples `(source, label, target)`, zero denotes an empty transition
 and the letters are numbered from 1 through `a`. The solvable case still requires an external
-procedure. The finite-monoid enlargement and the prescribed-prime case
-in the paper are mathematical consequences without dedicated Python
-implementations.
+procedure. The general finite-monoid enlargement, half-level and tree
+algorithms, coordinate minimization and the prescribed-prime case have
+no dedicated Python implementations here.
 
 ## Build the manuscript
 

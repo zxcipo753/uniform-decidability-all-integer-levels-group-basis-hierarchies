@@ -14,7 +14,7 @@
       "orcid": "0009-0008-3096-1669"
     }
   ],
-  "description": "For a quotient-closed Boolean algebra of group languages we decide finite-list covering, separation and membership uniformly at every positive integer level of iterated Boolean polynomial closure. The input test asks, on any DFA over the given alphabet, whether every allowed finite group morphism sends some accepted word to the identity. Regular traces allow one root to serve an entire forest of comparisons without a bound on group orders or comparison chains. The argument permits an additional finite monoid morphism. For finite nilpotent groups with prime divisors in a nonempty set, uniform covering is equivalent to testing membership in that set. For all finite solvable groups, even binary first-level loop membership is equivalent to the extension problem for partial injections. Unrestricted solvable decidability remains open here. The Lean 4 companion proves all 22 numbered results relative to a neutral test for Theorem A, leaving unrestricted solvable decidability, Examples 1.1 and 11.2, Sections 5, 9.4, 11.4, and 11.5, and Section 13 outside its scope.",
+  "description": "Given a quotient-closed Boolean algebra of group languages and a neutral-element test on all regular languages over the input alphabet, one algorithm decides finite-list covering, separation and membership at every positive integer level of iterated Boolean polynomial closure. The test asks whether every allowed finite group morphism sends some accepted word to the identity. Regular traces let a single root serve an entire forest of comparisons. For a fixed finite labeling and highest positive index, the construction computes a group coordinate of least image order preserving all finite rooted trees of outward comparisons and agreements. A supplied finite monoid coordinate can be retained. For all finite solvable groups, even binary level-one loop membership is equivalent to the finite solvable extension problem for partial injections. The unrestricted decision problem remains open here.",
   "related_identifiers": [
     {
       "identifier": "10.5281/zenodo.25760405",
@@ -36,6 +36,6 @@
       "type": "ContactPerson"
     }
   ],
-  "version": "1.1.0",
-  "notes": "The title of v1.0.0–v1.0.2 was “Covering, Separation, and Membership at All Integer Levels Over a Group Basis”."
+  "version": "1.1.1",
+  "notes": "For a fixed labeling and level range, a single finite coordinate suffices for comparison trees of arbitrary size. For covering over a pure group basis, the first successful level and a smallest coordinate for all levels are computable. The proof also counts strict idempotent corrections and identifies the many-one degree of the fixed-basis example."
 }

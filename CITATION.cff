@@ -1,9 +1,9 @@
 cff-version: 1.2.0
-message: "The preferred citation identifies the published preprint under its original title."
+message: "Please cite the preprint using its concept DOI. The repository contains the proof sources and the Python implementation."
 type: software
 title: "Covering, Separation, and Membership at All Positive Integer Levels Over a Group Basis"
 doi: "10.5281/zenodo.25760405"
-version: "1.1.0"
+version: "1.1.1"
 date-released: "2026-12-29"
 repository-code: "https://github.com/zxcipo753/uniform-decidability-all-integer-levels-group-basis-hierarchies"
 authors:
